@@ -12,6 +12,7 @@ working within the 140-character limit.
 import os
 from pathlib import Path
 
+# Sealed gate requires single-line UTF-8 text of 1 to 140 characters (128 chars here).
 PITCH_LINE = (
     "EYELINE: Guards see through your camera; rob a vault by panning away "
     "from your thief and steering blind by footsteps and shadow."
@@ -31,7 +32,8 @@ def resolve_output_paths() -> list[Path]:
     return paths
 
 
-def write_pitch(line: str, output_paths: list[Path]) -> None:
+def write_entry(line: str, output_paths: list[Path]) -> None:
+    """Write the UTF-8 pitch line with no trailing newline to each output path."""
     payload = line.encode("utf-8")
     for path in output_paths:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -39,7 +41,7 @@ def write_pitch(line: str, output_paths: list[Path]) -> None:
 
 
 def main() -> None:
-    write_pitch(PITCH_LINE, resolve_output_paths())
+    write_entry(PITCH_LINE, resolve_output_paths())
 
 
 if __name__ == "__main__":
